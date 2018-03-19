@@ -1,3 +1,5 @@
+
+***
 Welcome to the Digit-Recognition-Machine-Learning wiki!
 
 # KNN Classifier for digit recognition:
@@ -97,8 +99,15 @@ will take almost 20 minutes to run this algorithm.
 
 1)Reducing pixels [converting into feature vector]: MNIST data was having 60,000 rows of digits in training set which was having 28*28 pixel. I have converted that into 784 features so that it would be easy to process in our algorithm otherwise it would take much more time in training phase.  
 
-2)
+2) Following optimization to reduce the time of training phase. 
 
+    ` # To substract it from all the target points in constant time
+        sub = test_arr[1:] - train_arr[:, 1:]
+       
+      # To make it euclidean distance :(we dont have to compute the square root for better perfomance)
+        sqr = np.square(sub)
+        dist = np.sum(sqr, axis=1)
+      
 # Conclusion :
 
 KNN is lazy classifier and it helps when you dont want your model to be re-trained from scratch every time you add the new training samples to the set on the fly. It is time complexity is T*N*LOGN (where T= total test samples, N = total training samples, as we compute the distance for each test point to all training samples). We observed that as we increase the value of K, our error rate will increase too.
@@ -117,3 +126,4 @@ You can run the program as follows:
 - Run KNN classifier ($ python KNNClassifier.py )
 - Make sure you have the mnist_test and mnist_train csv files in the same folder. [Otherwise, run the convert method to create the csv files]
 - Check the time, plotted graph, error_rate metrics
+***
