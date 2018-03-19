@@ -53,7 +53,7 @@ Given below, results I obtained with different K values for KNN :
 k = [1, 9, 19, 29, 39, 49, 59, 69, 79, 89, 99]
 ErrorRate = [0.096, 0.091, 0.108, 0.123, 0.134, 0.136, 0.143, 0.149, 0.158, 0.166, 0.171]
 
-![knn-graph] (https://ibb.co/hPE9cx)
+![knn](https://ibb.co/hPE9cx)
 
 	            K = 1, with Euclidean : 
 	            Error rate : 9.6 %
@@ -97,16 +97,16 @@ will take almost 20 minutes to run this algorithm.
 
 # Optimizations, I did to solve above problem and better performance: 
 
-1)Reducing pixels [converting into feature vector]: MNIST data was having 60,000 rows of digits in training set which was having 28*28 pixel. I have converted that into 784 features so that it would be easy to process in our algorithm otherwise it would take much more time in training phase.  
+1) Reducing pixels [converting into feature vector]: MNIST data was having 60,000 rows of digits in training set which was having 28*28 pixel. I have converted that into 784 features so that it would be easy to process in our algorithm otherwise it would take much more time in training phase.  
 
 2) Following optimization to reduce the time of training phase. 
 
-    ` # To substract it from all the target points in constant time
-        sub = test_arr[1:] - train_arr[:, 1:]
+     ### To substract it from all the target points in constant time
+        `sub = test_arr[1:] - train_arr[:, 1:]`
        
-      # To make it euclidean distance :(we dont have to compute the square root for better perfomance)
-        sqr = np.square(sub)
-        dist = np.sum(sqr, axis=1)
+      ### To make it euclidean distance :(we dont have to compute the square root for better perfomance)
+        `sqr = np.square(sub)`
+        `dist = np.sum(sqr, axis=1)`
       
 # Conclusion :
 
